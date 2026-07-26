@@ -1,0 +1,32 @@
+
+{
+  "name": "PG Extension",
+  "version": "1.1",
+  "description": "An extension exclusively for PurposeGames.",
+  "manifest_version": 3,
+  "action": {
+    "default_popup": "hello.html",
+    "default_icon": "pg-ext-logo.png"
+  },
+  "permissions": [
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "*://*.purposegames.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*.purposegames.com/*"],
+      "js": ["scanGames.js"]
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
+}
